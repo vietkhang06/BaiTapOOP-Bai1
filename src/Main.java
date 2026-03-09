@@ -15,18 +15,30 @@ class PhanSo implements Comparable<PhanSo> {
     }
 
     public PhanSo(int tu, int mau) {
-        this.tu = tu;
-        this.mau = mau;
+        if (mau == 0) {
+            this.tu = 0;
+            this.mau = 1;
+        } else {
+            this.tu = tu;
+            this.mau = mau;
+        }
     }
 
     public void nhap() {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Nhap tu so: ");
+        while (!scanner.hasNextInt()) {
+            scanner.next();
+        }
         this.tu = scanner.nextInt();
         do {
             System.out.print("Nhap mau so (khac 0): ");
+            while (!scanner.hasNextInt()) {
+                scanner.next();
+            }
             this.mau = scanner.nextInt();
         } while (this.mau == 0);
+        rutGon();
     }
 
     private int gcd(int a, int b) {
@@ -37,6 +49,10 @@ class PhanSo implements Comparable<PhanSo> {
     }
 
     public void rutGon() {
+        if (tu == 0) {
+            mau = 1;
+            return;
+        }
         int g = gcd(this.tu, this.mau);
         this.tu /= g;
         this.mau /= g;
@@ -52,8 +68,8 @@ class PhanSo implements Comparable<PhanSo> {
 
     @Override
     public int compareTo(PhanSo o) {
-        int left = this.tu * o.mau;
-        int right = o.tu * this.mau;
+        long left = (long) this.tu * o.mau;
+        long right = (long) o.tu * this.mau;
         if (left > right) return 1;
         if (left < right) return -1;
         return 0;
@@ -82,6 +98,9 @@ class PhanSo implements Comparable<PhanSo> {
     }
 
     public PhanSo chiaPhanSo(PhanSo o) {
+        if (o.tu == 0) {
+            return new PhanSo(0, 1);
+        }
         PhanSo result = new PhanSo(this.tu * o.mau, this.mau * o.tu);
         result.rutGon();
         return result;
@@ -91,8 +110,15 @@ class PhanSo implements Comparable<PhanSo> {
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        System.out.print("Nhap so N: ");
-        int n = scanner.nextInt();
+        int n;
+        do {
+            System.out.print("Nhap so N: ");
+            while (!scanner.hasNextInt()) {
+                scanner.next();
+            }
+            n = scanner.nextInt();
+        } while (n <= 0);
+
         PhanSo[] ds = new PhanSo[n];
         PhanSo tongPhanSo = new PhanSo();
 
